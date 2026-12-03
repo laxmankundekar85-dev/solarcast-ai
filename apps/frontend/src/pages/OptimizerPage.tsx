@@ -183,7 +183,7 @@ export const OptimizerPage: React.FC = () => {
           </div>
 
           <div className="glass-panel rounded-2xl p-5 overflow-x-auto">
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[680px] text-xs text-left">
               <thead className="text-[#536579] border-b border-[#D8E1EB]">
                 <tr>
                   <th className="py-2 pr-3">Block</th>

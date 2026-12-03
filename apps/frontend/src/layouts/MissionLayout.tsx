@@ -88,14 +88,55 @@ export const MissionLayout: React.FC = () => {
           <Zap className="w-5 h-5 text-[#E5AD43]" />
           <span>SolarCast <span className="text-[#2878C7]">AI</span></span>
         </button>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg border border-[#D8E1EB] bg-[#F7F9FC] text-[#172B43]">
-          {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2 relative">
+          <button
+            onClick={() => setAlertsOpen(!alertsOpen)}
+            className="relative p-2 rounded-lg border border-[#D8E1EB] bg-[#F7F9FC] text-[#172B43]"
+            aria-label="Mobile Mission Alerts"
+          >
+            <Bell className="w-4 h-4" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#E5AD43] text-[#172B43] text-[10px] font-bold flex items-center justify-center">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 rounded-lg border border-[#D8E1EB] bg-[#F7F9FC] text-[#172B43]" aria-label="Toggle Navigation">
+            {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          {alertsOpen && (
+            <div className="absolute right-0 top-12 w-72 max-w-[calc(100vw-2rem)] glass-panel-elevated p-3 z-50 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#172B43]">
+                <span>Mission Risk Alerts</span>
+                <button onClick={() => setAlertsOpen(false)} className="text-[#536579]">✕</button>
+              </div>
+              {alerts.length === 0 ? (
+                <p className="text-xs text-[#8291A3]">No active alerts.</p>
+              ) : (
+                alerts.slice(0, 4).map((a) => (
+                  <div key={a.id} className="p-2 rounded-lg bg-[#F7F9FC] border border-[#D8E1EB] text-xs space-y-1">
+                    <div className="font-semibold text-[#9E6E12]">{a.title}</div>
+                    <p className="text-[#536579] text-[11px]">{a.message}</p>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
       </div>
+
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-[#061321]/50 backdrop-blur-xs z-25 lg:hidden"
+        />
+      )}
 
       {/* Fixed Dark Navy Sidebar (#10243A) */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-30 h-screen w-64 bg-[#10243A] text-white flex flex-col justify-between transition-transform duration-200 shadow-xl ${
+        className={`fixed lg:sticky top-0 left-0 z-30 h-screen w-64 pt-14 lg:pt-0 bg-[#10243A] text-white flex flex-col justify-between transition-transform duration-200 shadow-xl ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >

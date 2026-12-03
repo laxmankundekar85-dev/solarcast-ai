@@ -34,7 +34,7 @@ export const MissionCopilot: React.FC = () => {
       </button>
 
       {open && (
-        <div className="fixed bottom-16 right-5 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[480px] glass-panel-elevated flex flex-col overflow-hidden">
+        <div className="fixed bottom-16 right-4 sm:right-5 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[min(480px,calc(100dvh-6rem))] glass-panel-elevated flex flex-col overflow-hidden">
           <div className="px-4 py-3 border-b border-[#D8E1EB] bg-[#10243A] text-white flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-display font-semibold">
               <Sparkles className="w-4 h-4 text-[#E5AD43]" />

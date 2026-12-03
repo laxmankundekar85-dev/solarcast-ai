@@ -111,7 +111,7 @@ export const PowerForecastPage: React.FC = () => {
 
           <div className="glass-panel rounded-2xl p-5 overflow-x-auto">
             <h2 className="font-display font-semibold text-base mb-3 text-[#172B43]">Eight 15-Minute Forecast Intervals</h2>
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[640px] text-xs text-left">
               <thead className="text-[#536579] border-b border-[#D8E1EB]">
                 <tr>
                   <th className="py-2 pr-4">Block</th>

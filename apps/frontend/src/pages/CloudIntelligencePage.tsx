@@ -104,7 +104,7 @@ export const CloudIntelligencePage: React.FC = () => {
               <h2 className="font-display font-semibold text-base flex items-center gap-2 text-[#172B43]">
                 <Cloud className="w-4 h-4 text-[#20A69A]" /> Satellite Cloud Mask &amp; Plant Target
               </h2>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <div className="text-[11px] text-[#536579] mb-1">Simulated INSAT Channel</div>
                   <img src={data.detection.raw_image_b64} alt="Raw channel" className="w-full rounded-lg border border-[#D8E1EB]" />

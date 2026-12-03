@@ -127,7 +127,7 @@ export const SolarFarmTwin: React.FC<SolarFarmTwinProps> = ({
   const powerRatio = Math.min(1, Math.max(0, predictedPowerMw / Math.max(1, capacityMw)));
 
   return (
-    <div className="relative h-[380px] w-full rounded-2xl overflow-hidden bg-[#F3F6FA] border border-[#D8E1EB] shadow-sm">
+    <div className="relative h-[300px] sm:h-[380px] w-full rounded-2xl overflow-hidden bg-[#F3F6FA] border border-[#D8E1EB] shadow-sm">
       <Canvas shadows camera={{ position: [9.2, 6.4, 10.2], fov: 42 }} dpr={lowPerformance ? 1 : [1, 2]}>
         <color attach="background" args={["#DCE8F4"]} />
         <ambientLight intensity={0.68} />
@@ -212,8 +212,8 @@ export const SolarFarmTwin: React.FC<SolarFarmTwinProps> = ({
       </Canvas>
 
       {/* Glassmorphic Top Overlay */}
-      <div className="absolute top-3 left-3 px-3.5 py-2 rounded-xl bg-white/88 backdrop-blur-md border border-white/85 text-xs shadow-sm">
-        <div className="font-display font-semibold text-[#172B43]">{plantName} — 3D Digital Twin</div>
+      <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] px-3.5 py-2 rounded-xl bg-white/88 backdrop-blur-md border border-white/85 text-xs shadow-sm">
+        <div className="font-display font-semibold text-[#172B43] truncate">{plantName} — 3D Digital Twin</div>
         <div className="font-mono text-[11px] text-[#536579]">
           Est. Output: <span className="text-[#269B70] font-semibold">{predictedPowerMw.toFixed(2)} MW</span> · Cloud Shading:{" "}
           <span className="text-[#20A69A] font-semibold">{cloudCoverPct.toFixed(0)}%</span>

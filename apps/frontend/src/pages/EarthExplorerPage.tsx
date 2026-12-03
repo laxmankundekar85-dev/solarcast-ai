@@ -60,7 +60,7 @@ export const EarthExplorerPage: React.FC = () => {
         <div className="lg:col-span-8 xl:col-span-9">
           <Suspense
             fallback={
-              <div className="h-[460px] lg:h-[600px] glass-panel rounded-2xl flex items-center justify-center text-xs font-mono text-[#20A69A]">
+              <div className="h-[360px] sm:h-[460px] lg:h-[600px] glass-panel rounded-2xl flex items-center justify-center text-xs font-mono text-[#20A69A]">
                 Loading High-Resolution Earth Textures...
               </div>
             }
@@ -76,7 +76,7 @@ export const EarthExplorerPage: React.FC = () => {
                 setSelectedPlantId(id);
                 setFocusMode("plant");
               }}
-              className="h-[460px] lg:h-[600px] w-full"
+              className="h-[360px] sm:h-[460px] lg:h-[600px] w-full"
             />
           </Suspense>
         </div>
