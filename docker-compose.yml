@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: solarcast-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-solarcast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solarcast_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-solarcast_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - solarcast_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-solarcast} -d ${POSTGRES_DB:-solarcast_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: solarcast-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-solarcast}:${POSTGRES_PASSWORD:-solarcast_secret}@postgres:5432/${POSTGRES_DB:-solarcast_db}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./apps/backend/storage:/app/storage
+      - ./ml:/app/ml
+
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+    container_name: solarcast-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  solarcast_pgdata:
